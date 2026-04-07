@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Astro build output
+frontend-astro/dist/
+frontend-astro/.astro/
+
+# Strapi build
+backend-strapi/.tmp/
+backend-strapi/build/
+backend-strapi/exports/
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploads (локальные, не коммитим)
+backend-strapi/public/uploads/*
+!backend-strapi/public/uploads/.gitkeep
+
+# Seed данные (картинки качаются скриптом)
+frontend-astro/public/images/dishes/*
+!frontend-astro/public/images/dishes/.gitkeep
