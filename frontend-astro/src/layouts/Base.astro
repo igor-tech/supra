@@ -27,7 +27,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.toString()} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <link rel="icon" type="image/x-icon" href={url('/favicon.ico')} />
     <link rel="apple-touch-icon" href={url('/favicon.svg')} />
     <ClientRouter />
   </head>
