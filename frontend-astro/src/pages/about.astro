@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReserveStrip from '../components/ReserveStrip.astro';
+import { getDecorImage } from '../lib/dish-images';
+
+const img1 = getDecorImage('1414235077428');
+const img2 = getDecorImage('1559339352');
+const img3 = getDecorImage('1528605248644');
+const chef = getDecorImage('1577219491135');
+---
+<Base
+  title="О нас — Супра, грузинский ресторан"
+  description="История грузинского ресторана Супра в Екатеринбурге. Наши повара, философия, команда."
+>
+  <PageHero
+    eyebrow="одиннадцать лет на Малышева"
+    title="Наша"
+    emphasis="история"
+    sub="Как кусочек Грузии попал в Екатеринбург и остался тут навсегда"
+  />
+
+  <section class="about-body">
+    <div class="container">
+      <div class="about-intro">
+        <div class="text">
+          <span class="eyebrow">с чего всё началось</span>
+          <h2>Трое друзей, одна мечта и печь</h2>
+          <p>В 2014 году трое друзей — один из Батуми, двое уральцев — решили, что в Екатеринбурге категорически не хватает настоящей грузинской еды. Не той, что из полуфабрикатов, а такой, какую бабушки пекут в деревнях под Кахетией. Так появилась Супра.</p>
+          <p>Мы долго искали помещение с правильной вытяжкой, чтобы можно было поставить дровяную печь — без неё хачапури получается не тот. В итоге нашли старое здание на Малышева, сделали ремонт своими руками, привезли из Тбилиси мебель, посуду и даже половицы.</p>
+          <p>Первый месяц было пусто. Потом пришёл один блогер, снял сторис про наш аджарули — и с тех пор к нам нужно бронировать стол заранее. Особенно по пятницам и субботам.</p>
+        </div>
+        <div class="visual">
+          {img1 && <Image src={img1} alt="Зал ресторана с приглушённым светом" widths={[400, 600]} sizes="(max-width: 960px) 50vw, 25vw" />}
+          {img2 && <Image src={img2} alt="Бокалы домашнего вина" widths={[300, 400]} sizes="(max-width: 960px) 50vw, 20vw" />}
+          {img3 && <Image src={img3} alt="Стол с грузинскими закусками" widths={[300, 400]} sizes="(max-width: 960px) 50vw, 20vw" />}
+        </div>
+      </div>
+
+      <div class="values">
+        <div class="value">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Только руками</h3>
+          <p>Никаких полуфабрикатов. Хинкали лепим каждое утро, сыр сулугуни варим здесь же на кухне.</p>
+        </div>
+        <div class="value">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Дровяная печь</h3>
+          <p>Хачапури из электрической печи — это не хачапури. У нас настоящая, дровяная, как в Кахетии.</p>
+        </div>
+        <div class="value">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Вино из Кахетии</h3>
+          <p>Возим сами, прямо от маленьких хозяйств. Каждый год ездим выбирать лично.</p>
+        </div>
+      </div>
+
+      <div class="chef-block">
+        {chef && <Image src={chef} alt="Шеф-повар Георгий Джапаридзе" widths={[400, 600, 800]} sizes="(max-width: 960px) 100vw, 50vw" />}
+        <div>
+          <blockquote class="quote">Когда я готовлю хинкали, я вспоминаю свою бабушку. Она говорила: торопишься — не лепи. Хинкали чувствует настроение. Так и есть.</blockquote>
+          <div class="chef-name">Георгий Джапаридзе</div>
+          <div class="chef-role">Шеф-повар, родом из Батуми</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReserveStrip
+    eyebrow="приходите в гости"
+    title="Будем"
+    emphasis="рады видеть"
+    text="Лучше всего в будни — можно спокойно посидеть и поговорить. По выходным — живая музыка."
+    cta="Забронировать стол"
+  />
+</Base>

@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { Dish } from '../lib/strapi';
+import { getDishImage } from '../lib/dish-images';
+
+interface Props { dish: Dish }
+const { dish } = Astro.props;
+const localImg = getDishImage(dish.slug);
+---
+<article class="menu-item">
+  {localImg ? (
+    <Image src={localImg} alt={dish.name} width={180} height={180} />
+  ) : dish.imageUrl ? (
+    <img src={dish.imageUrl} alt={dish.name} width="110" height="110" loading="lazy" decoding="async" />
+  ) : null}
+  <div class="menu-item-body">
+    <div class="menu-item-head">
+      <h3>{dish.name}</h3><span class="dots" aria-hidden="true"></span><span class="price">{dish.price} ₽</span>
+    </div>
+    <p>{dish.description}</p>
+    <span class="weight">{dish.weight}</span>
+  </div>
+</article>

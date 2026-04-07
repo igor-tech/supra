@@ -1,0 +1,27 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  emphasis?: string;
+  text?: string;
+  cta?: string;
+}
+
+const {
+  eyebrow = 'не уходите без стола',
+  title = 'Приходите',
+  emphasis = 'на супру',
+  text = 'По вечерам у нас играет живая музыка, по пятницам — выступление грузинского хора. Забронируйте стол заранее, особенно на выходные — мест не всегда хватает всем.',
+  cta = 'Забронировать',
+} = Astro.props;
+---
+<section class="reserve-strip">
+  <div class="inner">
+    <span class="eyebrow">{eyebrow}</span>
+    <h2>{title} <em>{emphasis}</em></h2>
+    <p>{text}</p>
+    <a href={url('/reservation')} class="btn-primary"><span>{cta}</span></a>
+  </div>
+</section>

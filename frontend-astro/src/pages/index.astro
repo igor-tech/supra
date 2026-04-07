@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Ornament from '../components/Ornament.astro';
+import DishCard from '../components/DishCard.astro';
+import ReserveStrip from '../components/ReserveStrip.astro';
+import { getDishesOrFallback } from '../lib/strapi';
+import { getDecorImage } from '../lib/dish-images';
+import { url } from '../lib/url';
+
+const allDishes = await getDishesOrFallback();
+const hits = allDishes.slice(0, 6);
+const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+const heroImg = getDecorImage('1504674900247');
+const aboutImg = getDecorImage('1414235077428');
+
+const gallery = [
+  { id: '1552566626', alt: 'Уютный зал ресторана с деревянными столами и приглушённым светом' },
+  { id: '1528605248644', alt: 'Сервированный стол с грузинскими закусками' },
+  { id: '1559339352', alt: 'Бокалы домашнего грузинского вина' },
+  { id: '1537047902294', alt: 'Свежеиспечённое хачапури из дровяной печи' },
+  { id: '1516685018646', alt: 'Атмосфера грузинского застолья' },
+]
+  .map((g) => ({ img: getDecorImage(g.id), alt: g.alt }))
+  .filter((g) => g.img);
+---
+<Base>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">с 2014 года в сердце города</span>
+      <h1 class="display-xl">
+        Грузинское<br />
+        <span class="line-2">застолье</span>
+      </h1>
+      <p class="hero-lead">
+        Хачапури из настоящей дровяной печи, хинкали ручной лепки, вино из кахетинских виноградников. Маленький кусочек Грузии на улице Малышева.
+      </p>
+      <div class="hero-ctas">
+        <a href={url('/reservation')} class="btn-primary"><span>Забронировать стол</span></a>
+        <a href={url('/menu')} class="btn-ghost">Посмотреть меню →</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      {heroImg && (
+        <Image
+          class="hero-image"
+          src={heroImg}
+          alt="Грузинские блюда на столе ресторана Супра"
+          widths={[480, 768, 1024]}
+          sizes="(max-width: 960px) 100vw, 50vw"
+          loading="eager"
+        />
+      )}
+      <div class="hero-image-frame" aria-hidden="true"></div>
+      <div class="hero-caption">Самое вкусное хачапури в городе, проверено тысячами гостей</div>
+    </div>
+  </section>
+
+  <Ornament />
+
+  <section class="about-teaser">
+    <div class="container">
+      <div class="about-visual">
+        {aboutImg && (
+          <Image
+            src={aboutImg}
+            alt="Интерьер ресторана Супра"
+            widths={[400, 600, 800]}
+            sizes="(max-width: 960px) 100vw, 40vw"
+          />
+        )}
+        <div class="pill" aria-hidden="true">с любовью<br />к Грузии</div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">гамарджоба, дорогой гость</span>
+        <h2>Дом, в котором каждый — свой</h2>
+        <p>
+          Супра — это больше чем просто ужин. В Грузии так называют застолье: щедрый стол, долгие разговоры, тосты тамады и вино, которое никогда не заканчивается. Мы перенесли этот дух в Екатеринбург одиннадцать лет назад и с тех пор ничего не меняли.
+        </p>
+        <p>
+          Наши повара приехали из Тбилиси и Батуми. Хачапури печётся в настоящей дровяной печи, вино мы возим из маленьких хозяйств Кахетии, а сыр сулугуни делаем здесь, на кухне, каждое утро.
+        </p>
+        <a href={url('/about')} class="btn-ghost">Узнать нашу историю →</a>
+      </div>
+    </div>
+  </section>
+
+  <Ornament />
+
+  <section class="dishes">
+    <div class="container">
+      <div class="dishes-head">
+        <div>
+          <span class="eyebrow">любимцы наших гостей</span>
+          <h2>Шесть блюд, ради которых стоит прийти</h2>
+        </div>
+        <p class="lead">
+          Каждое утро мы начинаем с того, что месим тесто для хачапури и лепим хинкали руками — по-другому нельзя.
+        </p>
+      </div>
+
+      <div class="dishes-grid">
+        {hits.map((d, i) => <DishCard dish={d} numeral={numerals[i]} />)}
+      </div>
+
+      <div class="dishes-cta">
+        <a href={url('/menu')} class="btn-ghost">Открыть полное меню →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container">
+      <div class="gallery-head">
+        <span class="eyebrow">атмосфера</span>
+        <h2>Чуть-чуть Тбилиси<br />на Малышева</h2>
+      </div>
+      <ul class="gallery-grid" role="list">
+        {gallery.map((g) => (
+          <li>
+            <Image
+              src={g.img!}
+              alt={g.alt}
+              widths={[300, 500, 700]}
+              sizes="(max-width: 480px) 100vw, (max-width: 960px) 50vw, 33vw"
+              loading="lazy"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ReserveStrip />
+</Base>

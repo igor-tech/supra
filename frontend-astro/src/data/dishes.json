@@ -1,0 +1,256 @@
+{
+  "categories": [
+    {
+      "slug": "holodnye-zakuski",
+      "name": "Холодные закуски",
+      "order": 0
+    },
+    {
+      "slug": "hachapuri-iz-drovyanoi-pechi",
+      "name": "Хачапури из дровяной печи",
+      "order": 1
+    },
+    {
+      "slug": "hinkali-ruchnoi-lepki",
+      "name": "Хинкали ручной лепки",
+      "order": 2
+    },
+    {
+      "slug": "goryachie-blyuda",
+      "name": "Горячие блюда",
+      "order": 3
+    },
+    {
+      "slug": "supy",
+      "name": "Супы",
+      "order": 4
+    },
+    {
+      "slug": "vino-iz-kahetii",
+      "name": "Вино из Кахетии",
+      "order": 5
+    }
+  ],
+  "dishes": [
+    {
+      "slug": "phali-assorti",
+      "name": "Пхали ассорти",
+      "description": "Три вида: из шпината, свёклы и баклажана. Подаём с грецким орехом и гранатом.",
+      "weight": "240 г",
+      "price": 490,
+      "categorySlug": "holodnye-zakuski",
+      "imageUrl": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=300&q=80",
+      "order": 0
+    },
+    {
+      "slug": "badridzhani",
+      "name": "Бадриджани",
+      "description": "Жареные баклажаны с ореховой пастой и зёрнами граната.",
+      "weight": "220 г",
+      "price": 420,
+      "categorySlug": "holodnye-zakuski",
+      "imageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300&q=80",
+      "order": 1
+    },
+    {
+      "slug": "satsivi-iz-kuritsy",
+      "name": "Сациви из курицы",
+      "description": "Классика грузинского застолья. Курица в ореховом соусе с чесноком и кинзой.",
+      "weight": "250 г",
+      "price": 520,
+      "categorySlug": "holodnye-zakuski",
+      "imageUrl": "https://images.unsplash.com/photo-1542528180-1c2803fc048c?w=300&q=80",
+      "order": 2
+    },
+    {
+      "slug": "lobio-po-imeretinski",
+      "name": "Лобио по-имеретински",
+      "description": "Тушёная красная фасоль с ореховой заправкой, кинзой и домашними специями.",
+      "weight": "260 г",
+      "price": 380,
+      "categorySlug": "holodnye-zakuski",
+      "imageUrl": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&q=80",
+      "order": 3
+    },
+    {
+      "slug": "adzharuli",
+      "name": "Аджарули",
+      "description": "Лодочка с сулугуни, желтком и сливочным маслом.",
+      "weight": "450 г",
+      "price": 690,
+      "categorySlug": "hachapuri-iz-drovyanoi-pechi",
+      "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&q=80",
+      "order": 0
+    },
+    {
+      "slug": "imeretinskii",
+      "name": "Имеретинский",
+      "description": "Круглый хачапури, внутри — только сулугуни и имеретинский сыр.",
+      "weight": "480 г",
+      "price": 590,
+      "categorySlug": "hachapuri-iz-drovyanoi-pechi",
+      "imageUrl": "https://images.unsplash.com/photo-1630851840633-f96999247032?w=300&q=80",
+      "order": 1
+    },
+    {
+      "slug": "megrulskii",
+      "name": "Мегрульский",
+      "description": "Как имеретинский, но сверху ещё один слой расплавленного сулугуни.",
+      "weight": "520 г",
+      "price": 650,
+      "categorySlug": "hachapuri-iz-drovyanoi-pechi",
+      "imageUrl": "https://images.unsplash.com/photo-1609501676725-7186f017e1e6?w=300&q=80",
+      "order": 2
+    },
+    {
+      "slug": "penovani",
+      "name": "Пеновани",
+      "description": "Из слоёного теста, квадратной формы, с сулугуни и зеленью.",
+      "weight": "360 г",
+      "price": 540,
+      "categorySlug": "hachapuri-iz-drovyanoi-pechi",
+      "imageUrl": "https://images.unsplash.com/photo-1603046891744-76e6300f82ef?w=300&q=80",
+      "order": 3
+    },
+    {
+      "slug": "s-govyadinoi-i-svininoi",
+      "name": "С говядиной и свининой",
+      "description": "Классика. Заказывают не меньше пяти штук на человека.",
+      "weight": "1 шт / ~90 г",
+      "price": 95,
+      "categorySlug": "hinkali-ruchnoi-lepki",
+      "imageUrl": "https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=300&q=80",
+      "order": 0
+    },
+    {
+      "slug": "s-baraninoi",
+      "name": "С бараниной",
+      "description": "С чёрным перцем и кинзой. Для любителей более насыщенного вкуса.",
+      "weight": "1 шт / ~95 г",
+      "price": 110,
+      "categorySlug": "hinkali-ruchnoi-lepki",
+      "imageUrl": "https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=300&q=80",
+      "order": 1
+    },
+    {
+      "slug": "s-syrom-suluguni",
+      "name": "С сыром сулугуни",
+      "description": "Для тех, кто не ест мясо. Без компромиссов по вкусу.",
+      "weight": "1 шт / ~85 г",
+      "price": 90,
+      "categorySlug": "hinkali-ruchnoi-lepki",
+      "imageUrl": "https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=300&q=80",
+      "order": 2
+    },
+    {
+      "slug": "s-gribami",
+      "name": "С грибами",
+      "description": "Шампиньоны и белые грибы с луком и зеленью.",
+      "weight": "1 шт / ~85 г",
+      "price": 95,
+      "categorySlug": "hinkali-ruchnoi-lepki",
+      "imageUrl": "https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=300&q=80",
+      "order": 3
+    },
+    {
+      "slug": "chashushuli",
+      "name": "Чашушули",
+      "description": "Томлёная говядина в томатах с зеленью, кинзой и острым перцем. В кеци.",
+      "weight": "320 г",
+      "price": 590,
+      "categorySlug": "goryachie-blyuda",
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&q=80",
+      "order": 0
+    },
+    {
+      "slug": "mtsvadi-iz-baraniny",
+      "name": "Мцвади из баранины",
+      "description": "Шашлык на виноградной лозе, как в кахетинских дворах.",
+      "weight": "280 г",
+      "price": 790,
+      "categorySlug": "goryachie-blyuda",
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=300&q=80",
+      "order": 1
+    },
+    {
+      "slug": "odzhahuri",
+      "name": "Оджахури",
+      "description": "«Семейное» — свинина с картофелем, луком и специями на сковороде.",
+      "weight": "350 г",
+      "price": 620,
+      "categorySlug": "goryachie-blyuda",
+      "imageUrl": "https://images.unsplash.com/photo-1574484284002-952d92456975?w=300&q=80",
+      "order": 2
+    },
+    {
+      "slug": "kuchmachi",
+      "name": "Кучмачи",
+      "description": "Куриные потрошки с гранатом и специями. Острое, яркое, аутентичное.",
+      "weight": "250 г",
+      "price": 540,
+      "categorySlug": "goryachie-blyuda",
+      "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80",
+      "order": 3
+    },
+    {
+      "slug": "harcho",
+      "name": "Харчо",
+      "description": "С говядиной, рисом, ткемали и грецким орехом. На медленном огне пять часов.",
+      "weight": "350 мл",
+      "price": 390,
+      "categorySlug": "supy",
+      "imageUrl": "https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80",
+      "order": 0
+    },
+    {
+      "slug": "chihirtma",
+      "name": "Чихиртма",
+      "description": "Густой куриный суп с яйцом, лимоном и кинзой. Грузинский ответ всем простудам.",
+      "weight": "350 мл",
+      "price": 360,
+      "categorySlug": "supy",
+      "imageUrl": "https://images.unsplash.com/photo-1576021182211-9ea8dced3690?w=300&q=80",
+      "order": 1
+    },
+    {
+      "slug": "saperavi",
+      "name": "Саперави",
+      "description": "Сухое красное. Маленькое хозяйство под Телави, привозим сами.",
+      "weight": "бокал 150 мл / бутылка",
+      "price": 4902900,
+      "categorySlug": "vino-iz-kahetii",
+      "imageUrl": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=300&q=80",
+      "order": 0
+    },
+    {
+      "slug": "rkatsiteli",
+      "name": "Ркацители",
+      "description": "Сухое белое. Выдержка в квеври, лёгкий оттенок мёда и абрикоса.",
+      "weight": "бокал 150 мл / бутылка",
+      "price": 4502600,
+      "categorySlug": "vino-iz-kahetii",
+      "imageUrl": "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=300&q=80",
+      "order": 1
+    },
+    {
+      "slug": "kindzmarauli",
+      "name": "Киндзмараули",
+      "description": "Полусладкое красное. Любимое вино того самого усатого товарища.",
+      "weight": "бокал 150 мл / бутылка",
+      "price": 5403200,
+      "categorySlug": "vino-iz-kahetii",
+      "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=300&q=80",
+      "order": 2
+    },
+    {
+      "slug": "chacha-domashnyaya",
+      "name": "Чача домашняя",
+      "description": "По рецепту деда нашего шефа. Осторожно: очень крепкая.",
+      "weight": "50 мл",
+      "price": 290,
+      "categorySlug": "vino-iz-kahetii",
+      "imageUrl": "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300&q=80",
+      "order": 3
+    }
+  ]
+}

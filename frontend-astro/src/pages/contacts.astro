@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReserveStrip from '../components/ReserveStrip.astro';
+import { getDecorImage } from '../lib/dish-images';
+
+const mapImg = getDecorImage('1524661135');
+---
+<Base
+  title="Контакты — Супра, грузинский ресторан"
+  description="Адрес, телефон, часы работы ресторана Супра в Екатеринбурге. Улица Малышева, 42."
+>
+  <PageHero
+    eyebrow="приходите в гости"
+    title="Как нас"
+    emphasis="найти"
+    sub="Центр Екатеринбурга, 3 минуты пешком от Площади 1905 года"
+  />
+
+  <section class="contacts-body">
+    <div class="container">
+      <div class="contacts-grid">
+        <div class="contacts-info">
+          <div class="block">
+            <h3>Адрес</h3>
+            <p>ул. Малышева, 42</p>
+            <p>Екатеринбург, 620014</p>
+            <a href="https://yandex.ru/maps/" target="_blank" rel="noopener noreferrer">Проложить маршрут →</a>
+          </div>
+          <div class="block">
+            <h3>Телефон</h3>
+            <a href="tel:+73433008800">+7 (343) 300-88-00</a>
+            <p>для брони и вопросов</p>
+          </div>
+          <div class="block">
+            <h3>Часы работы</h3>
+            <p>Понедельник — четверг: 12:00 — 00:00</p>
+            <p>Пятница — суббота: 12:00 — 02:00</p>
+            <p>Воскресенье: 12:00 — 00:00</p>
+          </div>
+          <div class="block">
+            <h3>Почта</h3>
+            <a href="mailto:hello@supra-rest.ru">hello@supra-rest.ru</a>
+            <p>общие вопросы</p>
+            <a href="mailto:events@supra-rest.ru" style="margin-top:8px;">events@supra-rest.ru</a>
+            <p>банкеты, мероприятия</p>
+          </div>
+          <ul class="contacts-socials" role="list" aria-label="Социальные сети">
+            <li><a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="0.5" fill="currentColor"/></svg></a></li>
+            <li><a href="#" aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 5L3 12l5 2 2 6 4-4 5 4z"/></svg></a></li>
+            <li><a href="#" aria-label="ВКонтакте"><svg width="22" height="14" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true"><path d="M12 1h2v5l4-5h2l-4 5 4 8h-2l-3-6-1 1v5h-2V1z"/></svg></a></li>
+            <li><a href="#" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12a8 8 0 01-12 7l-5 1 1-5a8 8 0 1116-3z"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="contacts-map">
+            {mapImg && <Image src={mapImg} alt="Карта расположения ресторана на улице Малышева" widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 60vw" />}
+            <div class="map-pin" aria-hidden="true">Супра</div>
+          </div>
+          <p style="font-family:'Caveat',cursive; font-size:1.3rem; color:var(--ink-soft); margin-top:20px; text-align:center;">
+            возле памятника Ленину, в старом здании с красной дверью — не пропустите
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReserveStrip
+    eyebrow="не приходите без стола"
+    title="Лучше"
+    emphasis="забронировать"
+    text="Особенно по вечерам и в выходные — мест иногда не хватает."
+    cta="Забронировать"
+  />
+</Base>

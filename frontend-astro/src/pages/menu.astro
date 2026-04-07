@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import MenuItem from '../components/MenuItem.astro';
+import { getCategoriesOrFallback, getDishesOrFallback, type Dish } from '../lib/strapi';
+
+const categories = await getCategoriesOrFallback();
+const dishes = await getDishesOrFallback();
+
+const byCat = new Map<string, Dish[]>();
+for (const c of categories) byCat.set(c.slug, []);
+for (const d of dishes) {
+  const slug = d.category?.slug;
+  if (slug && byCat.has(slug)) byCat.get(slug)!.push(d);
+}
+---
+<Base title="Меню — Супра">
+  <PageHero
+    eyebrow="всё, что мы готовим"
+    title="Наше"
+    emphasis="меню"
+    sub="Хачапури из дровяной печи, хинкали ручной лепки, мясо на углях"
+  />
+
+  <section class="menu-body">
+    <div class="container">
+      <nav class="menu-cats" aria-label="Категории меню">
+        {categories.map((c) => <a href={`#${c.slug}`}>{c.name}</a>)}
+      </nav>
+
+      {categories.map((c) => (
+        <div class="menu-section" id={c.slug}>
+          <div class="menu-section-head"><h2>{c.name}</h2></div>
+          <div class="menu-items">
+            {(byCat.get(c.slug) ?? []).map((d) => <MenuItem dish={d} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

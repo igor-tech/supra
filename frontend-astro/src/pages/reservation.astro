@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import { PUBLIC_STRAPI_URL } from 'astro:env/client';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getDecorImage } from '../lib/dish-images';
+
+const visualImg = getDecorImage('1414235077428');
+---
+<Base
+  title="Бронирование — Супра, грузинский ресторан"
+  description="Забронируйте стол в грузинском ресторане Супра в Екатеринбурге."
+>
+  <PageHero
+    eyebrow="стол ждёт вас"
+    title=""
+    emphasis="Бронирование"
+    sub="Оставьте имя и телефон — мы перезвоним за 15 минут и всё подтвердим"
+  />
+
+  <section class="reservation-body">
+    <div class="container">
+      <div class="reservation-grid">
+        <div class="reservation-visual">
+          {visualImg && (
+            <Image
+              src={visualImg}
+              alt="Интерьер ресторана с уютным освещением"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 960px) 100vw, 50vw"
+            />
+          )}
+          <p class="caption">— мы рады каждому гостю, но по вечерам мест мало, лучше заранее</p>
+        </div>
+
+        <form class="reservation-form" id="reservation-form" data-strapi-url={PUBLIC_STRAPI_URL}>
+          <h2>Оставьте <em>заявку</em></h2>
+          <p class="lead">
+            Заполните два поля, и наш администратор перезвонит, чтобы уточнить дату, время и количество гостей. Это быстрее, чем заполнять длинную форму — и мы сразу увидим, есть ли места.
+          </p>
+
+          <div class="form-field">
+            <label for="name">Как вас зовут</label>
+            <input type="text" id="name" name="name" placeholder="Георгий" required autocomplete="name" />
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Мобильный телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" />
+          </div>
+
+          <div class="form-field">
+            <label for="comment">Пожелания <span style="text-transform:none;letter-spacing:0;color:var(--ink-soft);font-weight:400;">(необязательно)</span></label>
+            <textarea id="comment" name="comment" placeholder="Например: столик у окна, день рождения, нужен детский стул..."></textarea>
+          </div>
+
+          <label class="form-consent">
+            <input type="checkbox" required />
+            <span>Я согласен(-на) на обработку персональных данных в соответствии с <a href="#" style="text-decoration:underline;">политикой конфиденциальности</a></span>
+          </label>
+
+          <button type="submit" class="btn-primary"><span>Отправить заявку</span></button>
+
+          <div id="form-status" role="status" aria-live="polite" hidden></div>
+
+          <p style="margin-top:30px; font-family:'Caveat',cursive; font-size:1.3rem; color:var(--terracotta);">
+            — или позвоните сразу: <a href="tel:+73433008800" style="color:var(--wine); text-decoration:underline;">+7 343 300-88-00</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { createReservation } from '../lib/strapi-client';
+
+  function initReservationForm() {
+    const form = document.getElementById('reservation-form') as HTMLFormElement | null;
+    const status = document.getElementById('form-status') as HTMLDivElement | null;
+    if (!form || !status) return;
+    if (form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+
+    const strapiUrl = form.dataset.strapiUrl || 'http://localhost:1337';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      status.hidden = false;
+      status.className = 'form-status';
+      status.textContent = 'Отправляем…';
+      try {
+        await createReservation(strapiUrl, {
+          name: String(fd.get('name') || ''),
+          phone: String(fd.get('phone') || ''),
+          comment: String(fd.get('comment') || ''),
+        });
+        status.className = 'form-status ok';
+        status.textContent = 'Спасибо! Мы перезвоним в течение 15 минут.';
+        form.reset();
+      } catch (err) {
+        status.className = 'form-status err';
+        status.textContent = 'Не удалось отправить. Позвоните нам напрямую: +7 343 300-88-00';
+        console.error('[reservation]', err);
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', initReservationForm);
+</script>
