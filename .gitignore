@@ -37,6 +37,6 @@ npm-debug.log*
 backend-strapi/public/uploads/*
 !backend-strapi/public/uploads/.gitkeep
 
-# Seed данные (картинки качаются скриптом)
-frontend-astro/public/images/dishes/*
-!frontend-astro/public/images/dishes/.gitkeep
+# Claude Code рабочий мусор (скриншоты итераций, traces, дубли отчётов)
+# Публичная версия Lighthouse-отчётов лежит в docs/lighthouse/
+claudedocs/
